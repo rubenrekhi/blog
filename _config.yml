@@ -1,0 +1,74 @@
+# Site settings — edit these to change what shows up across the site.
+title: Ruben Rekhi
+tagline: Blog
+description: Ruben Rekhi's blog. Interested in agent infra + RL.
+lang: en
+timezone: America/Los_Angeles
+
+# `url` and `baseurl` are intentionally not set. GitHub Pages fills them in
+# from the repository name, so the same code works whether this repo is
+# called `blog` (served at https://rubenrekhi.github.io/blog/) or
+# `rubenrekhi.github.io` (served at https://rubenrekhi.github.io/).
+
+author:
+  name: Ruben Rekhi
+  url: https://x.com/RubenRekhi
+
+# Profile links shown on the homepage and in the footer.
+links:
+  - name: X
+    url: https://x.com/RubenRekhi
+  - name: GitHub
+    url: https://github.com/rubenrekhi
+  - name: Hugging Face
+    url: https://huggingface.co/rubenrekhi
+
+# Used by jekyll-seo-tag for link previews when a post is shared.
+twitter:
+  username: RubenRekhi
+  card: summary_large_image
+social:
+  name: Ruben Rekhi
+  links:
+    - https://x.com/RubenRekhi
+    - https://github.com/rubenrekhi
+    - https://huggingface.co/rubenrekhi
+
+# Use only this site's own layouts and styles. Without this, GitHub Pages
+# adds its default "primer" theme, whose stylesheet would overwrite ours.
+theme: null
+
+# Posts live at /<post-slug>/
+permalink: /:title/
+
+markdown: kramdown
+kramdown:
+  input: GFM
+  hard_wrap: false
+  syntax_highlighter: rouge
+
+# All three are supported by GitHub Pages out of the box.
+plugins:
+  - jekyll-feed
+  - jekyll-seo-tag
+  - jekyll-sitemap
+
+defaults:
+  - scope:
+      path: ""
+      type: posts
+    values:
+      layout: post
+  - scope:
+      path: ""
+    values:
+      layout: default
+
+exclude:
+  - README.md
+  - Gemfile
+  - Gemfile.lock
+  - vendor
+  - .bundle
+  - .jekyll-cache
+  - .sass-cache

@@ -1,0 +1,10 @@
+<header class="site-header">
+  <div class="site-header-inner">
+    <a class="site-title" href="{{ '/' | relative_url }}">{{ site.title }}</a>
+    <nav class="site-nav" aria-label="Profiles">
+      {%- for link in site.links %}
+      <a href="{{ link.url }}">{{ link.name }}</a>
+      {%- endfor %}
+    </nav>
+  </div>
+</header>

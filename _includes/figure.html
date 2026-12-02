@@ -1,0 +1,13 @@
+{%- comment -%}
+  An image with an optional caption. Usage in a post:
+  {% include figure.html src="/assets/images/my-post/chart.png" alt="What the image shows" caption="Optional caption, *Markdown* works" width="2400" height="1200" layout="wide" %}
+  layout="wide" lets the image extend past the text column on large screens.
+{%- endcomment -%}
+<figure class="figure{% if include.layout %} figure-{{ include.layout }}{% endif %}">
+  <a class="figure-link" href="{{ include.src | relative_url }}" title="Open full-size image">
+    <img src="{{ include.src | relative_url }}" alt="{{ include.alt | escape }}"{% if include.width %} width="{{ include.width }}" height="{{ include.height }}"{% endif %} loading="lazy" decoding="async">
+  </a>
+  {%- if include.caption %}
+  <figcaption>{{ include.caption | markdownify | remove: "<p>" | remove: "</p>" | strip }}</figcaption>
+  {%- endif %}
+</figure>

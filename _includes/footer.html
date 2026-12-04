@@ -1,0 +1,11 @@
+<footer class="site-footer">
+  <div class="site-footer-inner">
+    <p>© {{ site.time | date: '%Y' }} {{ site.author.name }}</p>
+    <nav aria-label="Elsewhere">
+      {%- for link in site.links %}
+      <a href="{{ link.url }}">{{ link.name }}</a>
+      {%- endfor %}
+      <a href="{{ '/feed.xml' | relative_url }}">RSS</a>
+    </nav>
+  </div>
+</footer>

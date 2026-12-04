@@ -1,0 +1,14 @@
+{%- comment -%}
+  A highlighted link, like the link previews on X. Usage in a post:
+  {% include link-card.html url="https://example.com" title="Title" description="One line about it" %}
+{%- endcomment -%}
+<div class="link-card">
+  <a href="{{ include.url }}">
+    <span class="link-card-title">{{ include.title }}</span>
+    {%- if include.description %}
+    <span class="link-card-desc">{{ include.description }}</span>
+    {%- endif %}
+    <span class="link-card-url">{{ include.url | remove_first: "https://" | remove_first: "http://" }}</span>
+    <span class="link-card-arrow" aria-hidden="true">↗</span>
+  </a>
+</div>

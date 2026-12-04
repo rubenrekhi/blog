@@ -1,0 +1,43 @@
+---
+layout: default
+---
+<div class="home">
+  <section class="intro">
+    <h1 class="intro-name">{{ site.title }}</h1>
+    <div class="intro-bio">
+      {{ content }}
+    </div>
+    <ul class="intro-links">
+      {%- for link in site.links %}
+      <li><a href="{{ link.url }}">{{ link.name }}</a></li>
+      {%- endfor %}
+      <li><a href="{{ '/feed.xml' | relative_url }}">RSS</a></li>
+    </ul>
+  </section>
+
+  <section class="writing" aria-labelledby="writing-heading">
+    <h2 id="writing-heading" class="section-label">Writing</h2>
+    {%- if site.posts.size > 0 %}
+    <ul class="post-list">
+      {%- for post in site.posts %}
+      {%- assign words = post.content | strip_html | number_of_words %}
+      {%- assign minutes = words | divided_by: 230 | at_least: 1 %}
+      <li class="post-item">
+        <div class="post-item-text">
+          <h3 class="post-item-title"><a href="{{ post.url | relative_url }}">{{ post.title | escape }}</a></h3>
+          {%- if post.description %}
+          <p class="post-item-desc">{{ post.description | escape }}</p>
+          {%- endif %}
+          <p class="post-item-meta"><time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%b %-d, %Y" }}</time> · {{ minutes }} min read</p>
+        </div>
+        {%- if post.image.path %}
+        <img class="post-item-thumb" src="{{ post.image.path | relative_url }}" alt="" width="{{ post.image.width }}" height="{{ post.image.height }}" loading="lazy" decoding="async">
+        {%- endif %}
+      </li>
+      {%- endfor %}
+    </ul>
+    {%- else %}
+    <p class="empty">No posts yet.</p>
+    {%- endif %}
+  </section>
+</div>

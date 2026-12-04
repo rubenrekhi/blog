@@ -22,6 +22,8 @@ links:
     url: https://github.com/rubenrekhi
   - name: Hugging Face
     url: https://huggingface.co/rubenrekhi
+  - name: LinkedIn
+    url: https://www.linkedin.com/in/rubenrekhi
 
 # Used by jekyll-seo-tag for link previews when a post is shared.
 twitter:
@@ -33,6 +35,7 @@ social:
     - https://x.com/RubenRekhi
     - https://github.com/rubenrekhi
     - https://huggingface.co/rubenrekhi
+    - https://www.linkedin.com/in/rubenrekhi
 
 # Use only this site's own layouts and styles. Without this, GitHub Pages
 # adds its default "primer" theme, whose stylesheet would overwrite ours.
